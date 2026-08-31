@@ -157,6 +157,11 @@ def health():
 def index():
     return "Claude News LINE Bot 稼働中 ✅", 200
 
-if __name__ == "__main__":
+# gunicorn経由でもニュース監視スレッドを起動する
+_news_thread_started = False
+if not _news_thread_started:
     threading.Thread(target=news_loop, daemon=True).start()
+    _news_thread_started = True
+
+if __name__ == "__main__":
     app.run(host="0.0.0.0", port=10000)
