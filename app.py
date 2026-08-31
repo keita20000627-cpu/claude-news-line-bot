@@ -128,7 +128,7 @@ def reply_message(reply_token: str, text: str):
 def ask_groq(user_message: str) -> str:
     try:
         response = groq_client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model="openai/gpt-oss-20b",
             messages=[{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user_message}],
             max_tokens=500
         )
